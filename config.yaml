@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────
+#  AI News Digest: configuration
+#  The Discord webhook URL is NOT stored here. It's a secret:
+#  add it as the DISCORD_WEBHOOK_URL repository secret (see README).
+# ─────────────────────────────────────────────────────────────
+
+# Shown at the top of every digest
+title: "🤖 Weekly AI Digest"
+
+# How many days back to look for news (7 = one week)
+lookback_days: 7
+
+# Max stories in the digest
+max_stories: 12
+
+# Max stories taken from any single source, so one noisy feed can't dominate
+max_per_source: 4
+
+# Claude model used for the optional AI summary (only if ANTHROPIC_API_KEY is set)
+model: "claude-opus-5-5"
+
+# RSS / Atom feeds to pull from. Add, remove or reorder freely.
+feeds:
+  - name: OpenAI
+    url: https://openai.com/news/rss.xml
+  - name: Anthropic
+    url: https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+  - name: Google AI
+    url: https://blog.google/technology/ai/rss/
+  - name: Hugging Face
+    url: https://huggingface.co/blog/feed.xml
+  - name: MIT Technology Review
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+  - name: The Verge
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+  - name: TechCrunch
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+  - name: Hacker News
+    url: https://hnrss.org/newest?q=AI+OR+LLM+OR+GPT+OR+Claude&points=150
