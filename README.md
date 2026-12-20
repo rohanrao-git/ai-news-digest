@@ -52,13 +52,13 @@ Treat the webhook URL like a password: anyone who has it can post to your channe
 2. Pick **Weekly AI Digest** → **Run workflow**.
 3. Check your Discord channel. 🎉
 
-From then on it posts every **Monday at 08:00 UTC**.
+From then on it posts every **Monday at 03:00 UTC** (8:30 AM IST).
 
 ## Customizing
 
 **Change the time:** edit the `cron` line in
 [`.github/workflows/weekly-digest.yml`](.github/workflows/weekly-digest.yml).
-Times are in UTC; the file has examples (e.g. `30 3 * * 1` is Monday 9:00 AM IST).
+Times are in UTC; the file has examples (e.g. `0 3 * * 1` is Monday 8:30 AM IST).
 
 **Change the sources, length or title:** edit [`config.yaml`](config.yaml). Any
 RSS or Atom feed works.
