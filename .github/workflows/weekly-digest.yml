@@ -13,6 +13,8 @@ jobs:
   digest:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      HAS_PLAN_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -23,8 +25,14 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Install Claude Code (only for summaries on a Claude plan)
+        if: env.HAS_PLAN_TOKEN == 'true'
+        continue-on-error: true  # headlines still go out if this fails
+        run: npm install -g @anthropic-ai/claude-code
+
       - name: Build and post the digest
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}  # optional
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # optional
         run: python digest.py

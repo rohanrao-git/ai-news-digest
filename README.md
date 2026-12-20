@@ -5,18 +5,17 @@ It needs no server and costs nothing to run: it runs on GitHub Actions.
 
 - Pulls the past week's posts from AI labs, tech news sites and Hacker News (RSS)
 - Removes duplicates and keeps any single source from taking over the list
-- **Optional:** with an Anthropic API key, Claude picks the most important stories
-  and writes a TL;DR plus a short summary of each
+- **Optional:** with a Claude Pro/Max plan or an Anthropic API key, Claude picks
+  the top stories and writes a hook, summary and "why care" for each
 - Posts the result to any Discord channel through a webhook
 
 ```
 🤖 Weekly AI Digest: Dec 11 – Dec 18, 2026
 
-TL;DR: This week was about ...
-
-1. New model release ...
-   OpenAI: One-sentence summary of what happened and why it matters.
-2. ...
+🔥 Big story of the week
+A punchy headline
+What happened, in a sentence or two.
+Why care: one sentence.
 ```
 
 ## Setup (about 5 minutes)
@@ -42,7 +41,8 @@ In your fork: **Settings → Secrets and variables → Actions → New repositor
 | Name | Value | Required |
 |---|---|---|
 | `DISCORD_WEBHOOK_URL` | the webhook URL you copied | ✅ |
-| `ANTHROPIC_API_KEY` | an API key from [console.anthropic.com](https://console.anthropic.com) | optional: turns on AI summaries |
+| `CLAUDE_CODE_OAUTH_TOKEN` | run `claude setup-token` on your computer | optional: AI summaries on your Claude Pro/Max plan, no extra charge (uses some of your limit; renew yearly) |
+| `ANTHROPIC_API_KEY` | an API key from [console.anthropic.com](https://console.anthropic.com) | optional: AI summaries through the paid API, if you have no plan token |
 
 Treat the webhook URL like a password: anyone who has it can post to your channel.
 
@@ -84,7 +84,7 @@ GitHub Actions (cron, Monday)
         ▼
  digest.py ── fetch RSS feeds ── keep the last 7 days ── dedupe
         │
-        ├── ANTHROPIC_API_KEY set?  → Claude ranks and summarizes (structured JSON)
+        ├── plan token or API key?  → Claude ranks and summarizes (structured JSON)
         │                             (falls back to headlines if anything fails)
         ▼
  Discord webhook → your channel
@@ -92,8 +92,8 @@ GitHub Actions (cron, Monday)
 
 ## Notes
 
-- **Cost:** GitHub Actions is free for public repos. With AI summaries on, one
-  Claude call a week costs a few cents.
+- **Cost:** GitHub Actions is free for public repos. Summaries on a plan token count
+  against your plan limit; with an API key, one call a week costs a few cents.
 - **60-day rule:** GitHub pauses scheduled workflows in public repos after 60 days
   with no commits. If the digest stops, re-enable it from the Actions tab or push
   any commit.

@@ -11,12 +11,16 @@ title: "🤖 Weekly AI Digest"
 lookback_days: 7
 
 # Max stories in the digest
-max_stories: 12
+max_stories: 5
 
 # Max stories taken from any single source, so one noisy feed can't dominate
 max_per_source: 4
 
-# Claude model used for the optional AI summary (only if ANTHROPIC_API_KEY is set)
+# Model for summaries through your Claude plan (CLAUDE_CODE_OAUTH_TOKEN).
+# Sonnet uses less of your plan's limit than Opus.
+plan_model: "sonnet"
+
+# Model for summaries through the paid API (ANTHROPIC_API_KEY)
 model: "claude-opus-5-5"
 
 # RSS / Atom feeds to pull from. Add, remove or reorder freely.
